@@ -1,0 +1,48 @@
+# Worship Electric Guitar Tone Assistant
+# docker-compose up [-d]
+
+services:
+  app:
+    build:
+      context: .
+      target: base
+    ports:
+      - "8501:8501"
+    environment:
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - GOOGLE_API_KEY=${GOOGLE_API_KEY:-}
+    volumes:
+      - ./data:/app/data
+      - cache_data:/app/.cache
+    restart: unless-stopped
+
+  # GPU 지원 (Demucs 음원 분리)
+  # docker-compose --profile gpu up
+  app-gpu:
+    build:
+      context: .
+      target: gpu
+    ports:
+      - "8501:8501"
+    environment:
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - GOOGLE_API_KEY=${GOOGLE_API_KEY:-}
+      - NVIDIA_VISIBLE_DEVICES=all
+    volumes:
+      - ./data:/app/data
+      - cache_data:/app/.cache
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    profiles:
+      - gpu
+    restart: unless-stopped
+
+volumes:
+  cache_data:

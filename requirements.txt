@@ -1,0 +1,43 @@
+# Worship Electric Guitar Tone Assistant
+# pip install -r requirements.txt
+
+# === Core / Web Framework ===
+streamlit>=1.30.0,<2.0
+
+# FastAPI (선택적 - REST API 서버용)
+# fastapi>=0.109.0,<1.0
+# uvicorn>=0.27.0,<1.0
+# jinja2>=3.1.0,<4.0
+# python-multipart>=0.0.6
+
+# === YouTube Metadata ===
+yt-dlp>=2024.1.0
+
+# === Audio Analysis ===
+librosa>=0.10.0,<0.11
+numpy>=1.24.0,<2.0
+scipy>=1.10.0,<2.0
+soundfile>=0.12.0,<1.0
+# essentia (설치가 복잡함 - conda로 설치 권장)
+# conda install -c mtgupf essentia
+
+# === AI Source Separation (GPU 권장) ===
+demucs>=4.0.0              # AI 기반 음원 분리 (기타 트랙 추출)
+torch>=2.0.0               # PyTorch (Demucs 의존성)
+torchaudio>=2.0.0          # 오디오 처리
+
+# === PDF Export ===
+fpdf2>=2.7.0,<3.0
+
+# === Data Validation ===
+pydantic>=2.0.0,<3.0
+
+# === LLM API (선택적 - 하나 이상 설치) ===
+anthropic>=0.39.0           # Claude API
+# openai>=1.0.0             # OpenAI API
+# google-generativeai>=0.3.0  # Google Gemini API
+
+# === Development ===
+pytest>=7.0.0
+black>=23.0.0
+httpx>=0.26.0
