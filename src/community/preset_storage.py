@@ -6,9 +6,12 @@
 
 import json
 import os
+import re
 from pathlib import Path
 from typing import Dict, List, Optional, Any
 from datetime import datetime
+
+_PRESET_ID_PATTERN = re.compile(r"^[a-f0-9]{1,64}$")
 
 from .preset_schema import CommunityPreset, PresetCategory
 
@@ -23,8 +26,15 @@ def get_storage_root() -> Path:
     return root
 
 
+def _validate_preset_id(preset_id: str) -> None:
+    """preset_id가 안전한 hex 문자열인지 검증 (path traversal 방지)"""
+    if not preset_id or not _PRESET_ID_PATTERN.match(preset_id):
+        raise ValueError(f"Invalid preset_id format: {preset_id!r}")
+
+
 def get_preset_path(preset_id: str) -> Path:
     """프리셋 파일 경로 반환 (샤딩)"""
+    _validate_preset_id(preset_id)
     root = get_storage_root()
     # 첫 2자로 샤딩
     shard = preset_id[:2]
